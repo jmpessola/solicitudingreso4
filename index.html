@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solicitud de Ingreso Digital — SIGECOM Global Services</title>
+<link rel="icon" type="image/png" href="logo sigecom.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#1a5f9e;--blue2:#2779c4;--blue3:#3a90dc;--navy:#0d1e33;--navy3:#1a3356;
+    --bg:#eef3f9;--white:#fff;--border:#d4e0ee;--border2:#c0d2e6;
+    --text:#0d1e33;--text2:#46607a;--text3:#7b90a8;
+    --green:#1a7040;--green2:#1e8a4f;--red:#b3261e;--amber:#9a6b00;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased;padding:32px 16px}
+  img{display:block;max-width:100%}
+
+  .doc{max-width:880px;margin:0 auto;background:var(--white);border:1px solid var(--border);border-radius:12px;box-shadow:0 8px 28px rgba(13,30,51,.08);overflow:hidden}
+
+  .topbar{background:linear-gradient(135deg,var(--navy),var(--navy3));color:#fff;padding:26px 34px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:14px}
+  .brand-mark{width:50px;height:50px;border-radius:11px;background:linear-gradient(135deg,var(--blue2),var(--blue));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.15rem;color:#fff;flex-shrink:0}
+  .brand-name{font-size:1.15rem;font-weight:800;letter-spacing:.4px;line-height:1.1}
+  .brand-sub{font-size:.62rem;font-weight:600;letter-spacing:.28em;color:#7db4e6;text-transform:uppercase;margin-top:2px}
+  .topbar-r{text-align:right;font-size:.72rem;color:rgba(255,255,255,.55);line-height:1.7}
+  .topbar-r strong{color:rgba(255,255,255,.85);font-weight:600}
+
+  .dtitle{padding:24px 34px;border-bottom:2px solid var(--navy);text-align:center}
+  .dtitle h1{font-size:1.4rem;font-weight:800;letter-spacing:-.02em}
+  .dtitle p{font-size:.8rem;color:var(--text2);margin-top:4px}
+  .dtitle .ddjj{display:inline-block;margin-top:8px;font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);background:#fdf6e7;border:1px solid #e8d49a;padding:4px 12px;border-radius:100px}
+
+  .body{padding:14px 34px 34px}
+
+  .sec-block{margin-top:28px}
+  .sec-block > h2{font-size:.7rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--blue);margin-bottom:14px;padding-bottom:9px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:9px}
+  .sec-block > h2 .n{width:22px;height:22px;border-radius:6px;background:var(--blue);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;flex-shrink:0}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .grid.three{grid-template-columns:1.4fr .7fr .9fr}
+  .grid.four{grid-template-columns:2fr .6fr .6fr .7fr}
+  .fg{margin-bottom:2px}
+  .fg.full{grid-column:1/-1}
+  .fg.s2{grid-column:span 2}
+  .fg label{display:block;font-size:.7rem;font-weight:600;color:var(--text2);margin-bottom:5px;letter-spacing:.01em}
+  .fg label .req{color:var(--red)}
+  .fg input,.fg select{width:100%;padding:10px 12px;border:1px solid var(--border2);border-radius:7px;font-family:inherit;font-size:.86rem;color:var(--text);background:var(--white);transition:border-color .15s,box-shadow .15s}
+  .fg input:focus,.fg select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,95,158,.1)}
+
+  /* ── Foto DNI ── */
+  .uploads{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .upload{position:relative;border:2px dashed var(--border2);border-radius:11px;background:#f8fbfe;overflow:hidden;min-height:150px;transition:border-color .15s}
+  .upload.has{border-style:solid;border-color:var(--green2)}
+  .up-label{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:26px 16px;cursor:pointer;text-align:center;min-height:150px}
+  .up-ic{width:42px;height:42px;border-radius:50%;background:#e2eefb;color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:700}
+  .up-t{font-size:.82rem;font-weight:700;color:var(--text)}
+  .up-s{font-size:.7rem;color:var(--text3)}
+  .up-pv{display:none;width:100%;height:190px;object-fit:cover}
+  .upload.has .up-pv{display:block}
+  .upload.has .up-label{display:none}
+  .up-redo{position:absolute;top:8px;right:8px;background:rgba(13,30,51,.78);color:#fff;border:none;border-radius:7px;font-size:.68rem;font-weight:600;padding:5px 10px;cursor:pointer;font-family:inherit;display:none;align-items:center;gap:4px;backdrop-filter:blur(4px)}
+  .upload.has .up-redo{display:flex}
+  .up-ok{position:absolute;bottom:8px;left:8px;background:var(--green2);color:#fff;font-size:.66rem;font-weight:700;padding:4px 10px;border-radius:6px;display:none}
+  .upload.has .up-ok{display:block}
+  .up-note{font-size:.72rem;color:var(--text3);margin-top:10px;display:flex;align-items:center;gap:7px}
+
+  /* ── chips / toggles ── */
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1.5px solid var(--border2);border-radius:8px;padding:8px 14px;font-size:.78rem;font-weight:600;color:var(--text2);cursor:pointer;transition:all .15s;background:var(--white);user-select:none}
+  .chip:hover{border-color:var(--blue2)}
+  .chip.on{border-color:var(--blue);background:#eaf3fc;color:var(--blue)}
+  .chip-lbl{font-size:.7rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+
+  /* ── family table ── */
+  .fam-row{display:grid;grid-template-columns:1fr 1.6fr .7fr 1fr auto;gap:10px;align-items:end;margin-bottom:10px}
+  .fam-row .del{width:38px;height:38px;border:1px solid var(--border2);background:var(--white);border-radius:7px;color:var(--red);cursor:pointer;font-size:1rem;flex-shrink:0}
+  .fam-row .del:hover{background:#fdf2f1;border-color:var(--red)}
+  .addbtn{margin-top:4px;background:#eaf3fc;color:var(--blue);border:1px dashed var(--blue2);border-radius:8px;padding:10px 16px;font-size:.8rem;font-weight:700;cursor:pointer;font-family:inherit}
+  .addbtn:hover{background:#dceafc}
+
+  .compromiso{font-size:.74rem;color:var(--text2);line-height:1.6;background:#f6fafe;border-left:3px solid var(--blue2);border-radius:0 8px 8px 0;padding:12px 16px;margin-top:6px}
+
+  /* ── signature ── */
+  .sign-wrap{margin-top:8px}
+  .sign-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+  .sign-top label{font-size:.72rem;font-weight:600;color:var(--text2)}
+  .sign-clear{font-size:.7rem;color:var(--blue);background:none;border:none;cursor:pointer;font-weight:600;font-family:inherit}
+  .sign-clear:hover{text-decoration:underline}
+  .canvas-box{position:relative;border:1.5px dashed var(--border2);border-radius:9px;background:#fbfdff;overflow:hidden}
+  .canvas-box.signed{border-style:solid;border-color:var(--blue2)}
+  canvas{display:block;width:100%;height:160px;touch-action:none;cursor:crosshair}
+  .canvas-hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:.82rem;pointer-events:none;font-style:italic}
+  .canvas-line{position:absolute;left:24px;right:24px;bottom:38px;border-bottom:1px solid var(--border2);pointer-events:none}
+  .canvas-x{position:absolute;left:24px;bottom:18px;font-size:.68rem;color:var(--text3);pointer-events:none}
+
+  .chk{display:flex;gap:12px;align-items:flex-start;padding:13px 15px;border:1.5px solid var(--border2);border-radius:9px;cursor:pointer;transition:all .15s;background:var(--white);margin-top:14px}
+  .chk:hover{border-color:var(--blue2)}
+  .chk.on{border-color:var(--green2);background:#f0faf4}
+  .chk .bx{width:21px;height:21px;border-radius:6px;border:2px solid var(--border2);flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.78rem;font-weight:800;transition:all .15s}
+  .chk.on .bx{background:var(--green2);border-color:var(--green2)}
+  .chk span{font-size:.79rem;color:var(--text2);line-height:1.5}
+  .chk span strong{color:var(--text);font-weight:600}
+
+  .btn{width:100%;padding:16px;background:linear-gradient(135deg,var(--blue2),var(--blue));color:#fff;border:none;border-radius:9px;font-size:.98rem;font-weight:700;cursor:pointer;font-family:inherit;transition:transform .15s,box-shadow .15s;box-shadow:0 4px 16px rgba(26,95,158,.3);margin-top:18px}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(26,95,158,.42)}
+  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+
+  .legal{font-size:.68rem;color:var(--text3);line-height:1.65;margin-top:16px;text-align:justify}
+
+  .ok-banner{display:none;align-items:center;gap:14px;background:#f0faf4;border:1.5px solid var(--green2);border-radius:10px;padding:18px 22px;margin-top:24px}
+  .ok-banner.show{display:flex}
+  .ok-ic{width:40px;height:40px;border-radius:50%;background:var(--green2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:800;flex-shrink:0}
+  .ok-tx strong{display:block;font-size:.92rem;color:var(--green);font-weight:700}
+  .ok-tx span{font-size:.77rem;color:var(--text2)}
+
+  .demo-tag{position:fixed;top:14px;right:14px;background:var(--amber);color:#fff;font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:100px;box-shadow:0 4px 12px rgba(0,0,0,.15);z-index:50}
+
+  .btn-pdf{background:linear-gradient(135deg,var(--green2),var(--green));box-shadow:0 4px 16px rgba(26,112,64,.3);display:none}
+  .btn-pdf:hover{box-shadow:0 8px 26px rgba(26,112,64,.42)}
+  /* Ocultar elementos interactivos al generar el PDF */
+  body.printing .demo-tag,body.printing .btn,body.printing .sign-clear,body.printing .up-redo,body.printing .addbtn,body.printing .up-note,body.printing .fam-row .del,body.printing .canvas-hint{display:none!important}
+  body.printing #pad{display:none!important}
+  body.printing .doc{box-shadow:none;border:none}
+  .sign-img{display:none;width:100%;height:160px;object-fit:contain}
+  body.printing .sign-img.ready{display:block}
+
+  @media(max-width:680px){
+    body{padding:14px 8px}
+    .body{padding:12px 16px 26px}
+    .grid,.grid.three,.grid.four{grid-template-columns:1fr}
+    .uploads{grid-template-columns:1fr}
+    .fam-row{grid-template-columns:1fr 1fr;gap:8px}
+    .fam-row .del{grid-column:2;justify-self:end}
+  }
+</style>
+</head>
+<body>
+<div class="demo-tag">Demostración</div>
+<script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.2/dist/html2pdf.bundle.min.js"></script>
+
+<div class="doc">
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-mark">SG</div>
+      <div>
+        <div class="brand-name">SIGECOM Global Services</div>
+        <div class="brand-sub">Empresa de servicios</div>
+      </div>
+    </div>
+    <div class="topbar-r">
+      <strong>C.U.I.T.</strong> 30-71234567-9<br>
+      Av. Corrientes 1234 — CABA<br>
+      Postulante puesto de maestranza
+    </div>
+  </div>
+
+  <div class="dtitle">
+    <h1>Solicitud de Ingreso · Empleo</h1>
+    <p>Completá todos los campos, adjuntá la foto de tu DNI y firmá al final.</p>
+    <div class="ddjj">Los datos revisten carácter de declaración jurada</div>
+  </div>
+
+  <div class="body">
+
+    <!-- 1. Datos personales -->
+    <div class="sec-block">
+      <h2><span class="n">1</span> Datos personales</h2>
+      <div class="grid">
+        <div class="fg"><label>Apellido y nombres <span class="req">*</span></label><input type="text" id="nombre" placeholder="Pérez, Juan Carlos" autocomplete="off"></div>
+        <div class="fg"><label>Sexo</label>
+          <select id="sexo"><option value="">—</option><option>Femenino</option><option>Masculino</option><option>X / No binario</option></select>
+        </div>
+        <div class="fg s2"><label>Domicilio (calle)</label><input type="text" id="calle" placeholder="Av. Siempreviva" autocomplete="off"></div>
+      </div>
+      <div class="grid three" style="margin-top:14px">
+        <div class="fg"><label>Nº</label><input type="text" id="nro" autocomplete="off"></div>
+        <div class="fg"><label>Piso</label><input type="text" id="piso" autocomplete="off"></div>
+        <div class="fg"><label>Depto</label><input type="text" id="depto" autocomplete="off"></div>
+      </div>
+      <div class="grid" style="margin-top:14px">
+        <div class="fg"><label>Entre calles</label><input type="text" id="entre" autocomplete="off"></div>
+        <div class="fg"><label>Barrio</label><input type="text" id="barrio" autocomplete="off"></div>
+        <div class="fg"><label>Localidad</label><input type="text" id="localidad" autocomplete="off"></div>
+        <div class="fg"><label>Código postal</label><input type="text" id="cp" autocomplete="off"></div>
+        <div class="fg s2"><label>Provincia</label><input type="text" id="provincia" autocomplete="off"></div>
+      </div>
+      <div class="grid" style="margin-top:14px">
+        <div class="fg"><label>Teléfono principal <span class="req">*</span></label><input type="tel" id="tel1" placeholder="11 6238-3160" autocomplete="off"></div>
+        <div class="fg"><label>Teléfono alternativo</label><input type="tel" id="tel2" autocomplete="off"></div>
+        <div class="fg"><label>Correo electrónico</label><input type="email" id="email" autocomplete="off"></div>
+        <div class="fg"><label>Estado civil</label>
+          <select id="civil"><option value="">—</option><option>Soltero/a</option><option>Casado/a</option><option>Unión convivencial</option><option>Divorciado/a</option><option>Viudo/a</option></select>
+        </div>
+        <div class="fg"><label>Fecha de nacimiento</label><input type="date" id="nac"></div>
+        <div class="fg"><label>Nacionalidad</label><input type="text" id="nacio" placeholder="Argentina" autocomplete="off"></div>
+        <div class="fg"><label>DNI <span class="req">*</span></label><input type="text" id="dni" inputmode="numeric" placeholder="30.123.456" autocomplete="off"></div>
+        <div class="fg"><label>CUIL</label><input type="text" id="cuil" placeholder="20-30123456-7" autocomplete="off"></div>
+      </div>
+    </div>
+
+    <!-- 2. Foto DNI -->
+    <div class="sec-block">
+      <h2><span class="n">2</span> Foto del DNI</h2>
+      <div class="uploads">
+        <div class="upload" id="upFrente">
+          <input type="file" accept="image/*" capture="environment" id="dniFrente" onchange="preview(this,'pvFrente','upFrente')" hidden>
+          <label class="up-label" for="dniFrente">
+            <div class="up-ic">+</div>
+            <div class="up-t">DNI — Frente</div>
+            <div class="up-s">Tocá para sacar foto o subir</div>
+          </label>
+          <img class="up-pv" id="pvFrente" alt="">
+          <span class="up-ok">✓ Cargado</span>
+          <button type="button" class="up-redo" onclick="redo('dniFrente','upFrente')">↺ Cambiar</button>
+        </div>
+        <div class="upload" id="upDorso">
+          <input type="file" accept="image/*" capture="environment" id="dniDorso" onchange="preview(this,'pvDorso','upDorso')" hidden>
+          <label class="up-label" for="dniDorso">
+            <div class="up-ic">+</div>
+            <div class="up-t">DNI — Dorso</div>
+            <div class="up-s">Tocá para sacar foto o subir</div>
+          </label>
+          <img class="up-pv" id="pvDorso" alt="">
+          <span class="up-ok">✓ Cargado</span>
+          <button type="button" class="up-redo" onclick="redo('dniDorso','upDorso')">↺ Cambiar</button>
+        </div>
+      </div>
+      <div class="up-note">📎 Desde el celular se abre la cámara directamente. Formatos: JPG o PNG. La foto del frente es obligatoria.</div>
+    </div>
+
+    <!-- 3. Grupo familiar -->
+    <div class="sec-block">
+      <h2><span class="n">3</span> Grupo familiar / personas a cargo</h2>
+      <div id="famList"></div>
+      <button type="button" class="addbtn" onclick="addFam()">+ Agregar integrante</button>
+      <label class="chip" id="viveSolo" onclick="this.classList.toggle('on')" style="display:inline-block;margin-top:14px">Vivo solo/a en mi domicilio</label>
+    </div>
+
+    <!-- 4. Estudios -->
+    <div class="sec-block">
+      <h2><span class="n">4</span> Estudios cursados</h2>
+      <div class="grid">
+        <div class="fg s2"><label>Título nivel medio / polimodal</label><input type="text" id="titulo" autocomplete="off"></div>
+        <div class="fg"><label>Año de egreso</label><input type="text" id="egreso1" autocomplete="off"></div>
+        <div class="fg"><label>Escuela</label><input type="text" id="escuela" autocomplete="off"></div>
+        <div class="fg s2"><label>Otros estudios</label><input type="text" id="otrosEst" placeholder="Curso, oficio, terciario…" autocomplete="off"></div>
+        <div class="fg"><label>Institución</label><input type="text" id="institucion" autocomplete="off"></div>
+      </div>
+    </div>
+
+    <!-- 5. Disponibilidad -->
+    <div class="sec-block">
+      <h2><span class="n">5</span> Disponibilidad horaria</h2>
+      <div class="grid">
+        <div class="fg"><label>¿Actualmente trabaja o estudia?</label>
+          <select id="trabaja"><option value="">—</option><option>No</option><option>Sí</option></select>
+        </div>
+        <div class="fg"><label>Actividad actual (si corresponde)</label><input type="text" id="actividad" autocomplete="off"></div>
+      </div>
+      <div style="margin-top:16px">
+        <div class="chip-lbl">Disponibilidad para trabajar</div>
+        <div class="chips" id="dispo">
+          <span class="chip" onclick="this.classList.toggle('on')">Mañana</span>
+          <span class="chip" onclick="this.classList.toggle('on')">Tarde</span>
+          <span class="chip" onclick="this.classList.toggle('on')">Noche</span>
+          <span class="chip" onclick="this.classList.toggle('on')">Tiempo completo</span>
+        </div>
+      </div>
+      <div class="grid" style="margin-top:16px">
+        <div class="fg"><label>Remuneración pretendida</label><input type="text" id="remun" placeholder="$" autocomplete="off"></div>
+        <div class="fg"><label>Jornada</label>
+          <select id="jornada"><option value="">—</option><option>Jornada completa</option><option>Media jornada</option></select>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Antecedentes laborales -->
+    <div class="sec-block">
+      <h2><span class="n">6</span> Antecedentes laborales</h2>
+      <div class="grid">
+        <div class="fg"><label>Empresa anterior (1)</label><input type="text" id="emp1" autocomplete="off"></div>
+        <div class="fg"><label>Puesto / actividad</label><input type="text" id="puesto1" autocomplete="off"></div>
+        <div class="fg"><label>Ingreso</label><input type="text" id="ing1" placeholder="MM/AAAA" autocomplete="off"></div>
+        <div class="fg"><label>Salida</label><input type="text" id="sal1" placeholder="MM/AAAA" autocomplete="off"></div>
+        <div class="fg full"><label>Motivo de salida</label><input type="text" id="mot1" autocomplete="off"></div>
+        <div class="fg"><label>Empresa anterior (2)</label><input type="text" id="emp2" autocomplete="off"></div>
+        <div class="fg"><label>Puesto / actividad</label><input type="text" id="puesto2" autocomplete="off"></div>
+        <div class="fg"><label>Ingreso</label><input type="text" id="ing2" placeholder="MM/AAAA" autocomplete="off"></div>
+        <div class="fg"><label>Salida</label><input type="text" id="sal2" placeholder="MM/AAAA" autocomplete="off"></div>
+        <div class="fg full"><label>Motivo de salida</label><input type="text" id="mot2" autocomplete="off"></div>
+      </div>
+    </div>
+
+    <!-- 7. Experiencia maestranza -->
+    <div class="sec-block">
+      <h2><span class="n">7</span> Experiencia en maestranza</h2>
+      <div class="chip-lbl">Marcá lo que sepas operar / hacer</div>
+      <div class="chips" id="exp">
+        <span class="chip" onclick="this.classList.toggle('on')">Máquinas lavadoras automáticas</span>
+        <span class="chip" onclick="this.classList.toggle('on')">Lavado de alfombras</span>
+        <span class="chip" onclick="this.classList.toggle('on')">Tratamiento de pisos</span>
+        <span class="chip" onclick="this.classList.toggle('on')">Aspiradoras</span>
+        <span class="chip" onclick="this.classList.toggle('on')">Rotativas</span>
+        <span class="chip" onclick="this.classList.toggle('on')">Otros</span>
+      </div>
+      <div class="chip-lbl" style="margin-top:18px">Elementos de protección y uniforme — talles</div>
+      <div class="grid three">
+        <div class="fg"><label>Talle de zapatos</label><input type="text" id="tZapato" autocomplete="off"></div>
+        <div class="fg"><label>Talle de ambo</label><input type="text" id="tAmbo" placeholder="S / M / L / XL" autocomplete="off"></div>
+        <div class="fg"><label>¿Tiene libreta sanitaria?</label>
+          <select id="libreta"><option value="">—</option><option>Sí, vigente</option><option>Sí, vencida</option><option>No</option></select>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. DDJJ domicilio -->
+    <div class="sec-block">
+      <h2><span class="n">8</span> Declaración jurada de domicilio</h2>
+      <div class="grid">
+        <div class="fg full"><label>Acceso — ¿cómo se llega a su casa?</label><input type="text" id="acceso" placeholder="Indicaciones breves para llegar" autocomplete="off"></div>
+        <div class="fg full"><label>Referencias cercanas</label><input type="text" id="referencias" placeholder="Hospital, estación, comisaría, fábrica…" autocomplete="off"></div>
+        <div class="fg"><label>Pariente o vecino cercano</label><input type="text" id="vecino" placeholder="Nombre y teléfono" autocomplete="off"></div>
+        <div class="fg"><label>Teléfono fijo (si tiene)</label><input type="tel" id="fijo" autocomplete="off"></div>
+      </div>
+      <div class="compromiso">Asumo el compromiso de notificar cualquier cambio de domicilio mediante certificado, con un máximo de 48 hs de antelación. En caso contrario, mantiene validez legal el domicilio declarado en la presente.</div>
+    </div>
+
+    <!-- 9. Firma -->
+    <div class="sec-block">
+      <h2><span class="n">9</span> Firma del postulante</h2>
+
+      <div class="chk" id="chkDDJJ" onclick="this.classList.toggle('on')">
+        <div class="bx">✓</div>
+        <span>Declaro que <strong>todos los datos consignados son verídicos</strong> y revisten carácter de declaración jurada. Autorizo a SIGECOM a verificarlos.</span>
+      </div>
+
+      <div class="sign-wrap">
+        <div class="sign-top">
+          <label>Firma</label>
+          <button type="button" class="sign-clear" onclick="clearSign()">↺ Borrar firma</button>
+        </div>
+        <div class="canvas-box" id="canvasBox">
+          <canvas id="pad"></canvas>
+          <img class="sign-img" id="signImg" alt="Firma">
+          <div class="canvas-hint" id="hint">Firmá con el dedo o el mouse</div>
+          <div class="canvas-line"></div>
+          <div class="canvas-x">✗</div>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top:14px">
+        <div class="fg"><label>Aclaración</label><input type="text" id="aclara" placeholder="Apellido y nombre" autocomplete="off"></div>
+        <div class="fg"><label>DNI <span class="req">*</span></label><input type="text" id="dniFirma" inputmode="numeric" placeholder="30.123.456" autocomplete="off"></div>
+      </div>
+
+      <button class="btn" id="submitBtn" onclick="enviar()">Enviar solicitud de ingreso</button>
+      <button class="btn btn-pdf" id="pdfBtn" onclick="downloadPDF()">⬇ Descargar solicitud en PDF</button>
+
+      <p class="legal">Los datos que anteceden revisten carácter de declaración jurada (Solicitud de empleo, DDJJ de domicilio real y DDJJ de grupo familiar). La firma digital del postulante, asociada a su DNI, fecha y hora, junto con las imágenes del documento adjuntadas, conforman el legajo de ingreso. SIGECOM Global Services tratará estos datos conforme a la Ley 25.326 de Protección de Datos Personales, con la única finalidad del proceso de selección e incorporación.</p>
+
+      <div class="ok-banner" id="okBanner">
+        <div class="ok-ic">✓</div>
+        <div class="ok-tx">
+          <strong>Solicitud enviada correctamente</strong>
+          <span id="okSub"></span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // ── Grupo familiar dinámico ──
+  var famN = 0;
+  function addFam(data){
+    famN++;
+    var d = data || {};
+    var row = document.createElement('div');
+    row.className = 'fam-row';
+    row.innerHTML =
+      '<div class="fg"><label>Vínculo</label><select>'+
+        ['—','Pareja','Padre','Madre','Hermano/a','Hijo/a','Otro'].map(function(o){return '<option>'+o+'</option>';}).join('')+
+      '</select></div>'+
+      '<div class="fg"><label>Nombre y apellido</label><input type="text" autocomplete="off"></div>'+
+      '<div class="fg"><label>Edad</label><input type="text" inputmode="numeric" autocomplete="off"></div>'+
+      '<div class="fg"><label>Ocupación</label><input type="text" autocomplete="off"></div>'+
+      '<button type="button" class="del" title="Quitar" onclick="this.parentNode.remove()">✕</button>';
+    document.getElementById('famList').appendChild(row);
+  }
+  addFam();
+
+  // ── Foto DNI ──
+  function preview(input, imgId, boxId){
+    var f = input.files && input.files[0];
+    if(!f) return;
+    var img = document.getElementById(imgId);
+    var box = document.getElementById(boxId);
+    var rd = new FileReader();
+    rd.onload = function(e){ img.src = e.target.result; box.classList.add('has'); };
+    rd.readAsDataURL(f);
+  }
+  function redo(inputId, boxId){
+    var input = document.getElementById(inputId);
+    input.value = '';
+    document.getElementById(boxId).classList.remove('has');
+  }
+
+  // ── Signature pad ──
+  var canvas = document.getElementById('pad');
+  var ctx = canvas.getContext('2d');
+  var box = document.getElementById('canvasBox');
+  var hint = document.getElementById('hint');
+  var drawing=false, hasInk=false, lastX=0, lastY=0;
+  function resizeCanvas(){
+    var ratio = window.devicePixelRatio||1;
+    var rect = canvas.getBoundingClientRect();
+    canvas.width = rect.width*ratio; canvas.height = rect.height*ratio;
+    ctx.scale(ratio,ratio); ctx.lineWidth=2.2; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle='#0d1e33';
+  }
+  function pos(e){ var rect=canvas.getBoundingClientRect(); var t=e.touches?e.touches[0]:e; return {x:t.clientX-rect.left,y:t.clientY-rect.top}; }
+  function start(e){ e.preventDefault(); drawing=true; var p=pos(e); lastX=p.x; lastY=p.y; if(!hasInk){hasInk=true; hint.style.display='none'; box.classList.add('signed');} }
+  function move(e){ if(!drawing)return; e.preventDefault(); var p=pos(e); ctx.beginPath(); ctx.moveTo(lastX,lastY); ctx.lineTo(p.x,p.y); ctx.stroke(); lastX=p.x; lastY=p.y; }
+  function end(){ drawing=false; }
+  canvas.addEventListener('mousedown',start); canvas.addEventListener('mousemove',move); window.addEventListener('mouseup',end);
+  canvas.addEventListener('touchstart',start,{passive:false}); canvas.addEventListener('touchmove',move,{passive:false}); canvas.addEventListener('touchend',end);
+  function clearSign(){ ctx.clearRect(0,0,canvas.width,canvas.height); hasInk=false; hint.style.display='flex'; box.classList.remove('signed'); }
+  window.addEventListener('load', resizeCanvas);
+  window.addEventListener('resize', function(){ clearSign(); resizeCanvas(); });
+
+  // ── Enviar ──
+  function enviar(){
+    var nombre = document.getElementById('nombre').value.trim();
+    var tel1 = document.getElementById('tel1').value.trim();
+    var dni = document.getElementById('dni').value.trim();
+    var dniF = document.getElementById('dniFirma').value.trim();
+    if(!nombre){ alert('Completá apellido y nombres.'); document.getElementById('nombre').focus(); return; }
+    if(dni.replace(/\D/g,'').length<7){ alert('Ingresá un DNI válido.'); document.getElementById('dni').focus(); return; }
+    if(!tel1){ alert('Ingresá un teléfono principal.'); document.getElementById('tel1').focus(); return; }
+    if(!document.getElementById('upFrente').classList.contains('has')){ alert('Adjuntá la foto del FRENTE del DNI.'); return; }
+    if(!document.getElementById('chkDDJJ').classList.contains('on')){ alert('Debés aceptar la declaración jurada.'); return; }
+    if(!hasInk){ alert('Falta tu firma.'); return; }
+    if(dniF.replace(/\D/g,'').length<7){ alert('Confirmá tu DNI en la sección de firma.'); document.getElementById('dniFirma').focus(); return; }
+
+    var now = new Date();
+    var stamp = now.toLocaleDateString('es-AR')+' '+now.toLocaleTimeString('es-AR');
+    var dorso = document.getElementById('upDorso').classList.contains('has');
+    document.getElementById('okSub').textContent = nombre+' — DNI '+dni+' — DNI frente ✓'+(dorso?' · dorso ✓':' · dorso pendiente')+' — '+stamp;
+    document.getElementById('okBanner').classList.add('show');
+    var b = document.getElementById('submitBtn'); b.disabled=true; b.textContent='Solicitud enviada y firmada ✓';
+    window._solNombre = nombre;
+    document.getElementById('pdfBtn').style.display='block';
+    document.getElementById('okBanner').scrollIntoView({behavior:'smooth', block:'center'});
+
+    try{
+      var arr = JSON.parse(localStorage.getItem('sigecom_solicitudes')||'[]');
+      arr.unshift({nombre:nombre, dni:dni, telefono:tel1, dniFrente:true, dniDorso:dorso, fecha:stamp});
+      localStorage.setItem('sigecom_solicitudes', JSON.stringify(arr));
+    }catch(e){}
+  }
+
+  // ── Descargar PDF ──
+  function downloadPDF(){
+    if(typeof html2pdf === 'undefined'){
+      alert('No se pudo cargar el generador de PDF. Verificá tu conexión a internet e intentá de nuevo.');
+      return;
+    }
+    var el = document.querySelector('.doc');
+    var name = (window._solNombre || 'solicitud').replace(/[^\wÁÉÍÓÚÑáéíóúñ ,.-]/g,'').trim();
+    var pdfBtn = document.getElementById('pdfBtn');
+    var prevTxt = pdfBtn.textContent;
+    pdfBtn.disabled = true; pdfBtn.textContent = 'Generando PDF…';
+    // Volcar la firma del canvas a una imagen (html2canvas no exporta canvas vacíos)
+    var signImg = document.getElementById('signImg');
+    try{
+      if(hasInk && canvas.width > 0 && canvas.height > 0){
+        signImg.src = canvas.toDataURL('image/png');
+        signImg.classList.add('ready');
+      }
+    }catch(e){}
+    document.body.classList.add('printing');
+    var opt = {
+      margin: 8,
+      filename: 'Solicitud SIGECOM - ' + name + '.pdf',
+      image: {type:'jpeg', quality:0.96},
+      html2canvas: {scale:2, useCORS:true, backgroundColor:'#ffffff', scrollY:0},
+      jsPDF: {unit:'mm', format:'a4', orientation:'portrait'},
+      pagebreak: {mode:['css','legacy'], avoid:'.sec-block'}
+    };
+    function cleanup(){
+      document.body.classList.remove('printing');
+      signImg.classList.remove('ready');
+      pdfBtn.disabled = false; pdfBtn.textContent = prevTxt;
+    }
+    html2pdf().set(opt).from(el).save().then(cleanup).catch(function(){
+      cleanup();
+      alert('Hubo un problema al generar el PDF. Intentá nuevamente.');
+    });
+  }
+</script>
+</body>
+</html>
